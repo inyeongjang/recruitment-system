@@ -1,0 +1,359 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: "Malgun Gothic", Arial, sans-serif;
+    background: #f5f7fa;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* 상단 헤더 */
+
+.header {
+    background: #172438;
+    color: white;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.header span {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* 전체 레이아웃 */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+/* 사이드바 */
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: white;
+    border-right: 1px solid #e2e8f0;
+    padding: 24px 14px;
+}
+
+.menu-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: #94a3b8;
+    margin: 24px 12px 10px;
+}
+
+.menu-title:first-child {
+    margin-top: 0;
+}
+
+.menu {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #475569;
+    margin-bottom: 5px;
+}
+
+.menu:hover {
+    background: #f1f5f9;
+}
+
+.menu.active {
+    background: #e8effc;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.api-link {
+    display: block;
+    margin: 30px 12px;
+    color: #64748b;
+    text-decoration: none;
+}
+
+/* 메인 화면 */
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+.page-header p {
+    margin: 0;
+    color: #64748b;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.primary:hover {
+    background: #1d4ed8;
+}
+
+.secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.danger {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* 요약 카드 */
+
+.summary {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    width: 200px;
+    margin-bottom: 24px;
+}
+
+.summary span {
+    display: block;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.summary strong {
+    font-size: 28px;
+}
+
+/* 데이터 테이블 */
+
+.table-container {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+td.actions {
+    white-space: nowrap;
+}
+
+.actions button {
+    padding: 7px 12px;
+    margin: 2px;
+    font-size: 12px;
+}
+
+.empty {
+    padding: 45px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+/* 입력 폼 */
+
+dialog {
+    width: 600px;
+    max-width: 94vw;
+    max-height: 90vh;
+    border: none;
+    border-radius: 12px;
+    padding: 28px;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px #0003;
+}
+
+dialog::backdrop {
+    background: #0f172a80;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.dialog-header h2 {
+    margin: 0;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label,
+#post-selector label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    color: #1e293b;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* 자기소개서 */
+
+#post-selector {
+    max-width: 450px;
+    margin-bottom: 24px;
+}
+
+.character-count {
+    text-align: right;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.character-count.exceeded {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* 메시지 */
+
+#message {
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    background: #dcfce7;
+    color: #166534;
+}
+
+#message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#form-error {
+    color: #dc2626;
+    white-space: pre-wrap;
+}
+
+/* 반응형 화면 */
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .page-header h2 {
+        font-size: 22px;
+    }
+}

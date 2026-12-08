@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Career Manager</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <h1>Career Manager</h1>
+        <span>개인 이력 및 채용 지원 관리 시스템</span>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <p class="menu-title">이력 관리</p>
+
+            <button class="menu active" data-resource="education">
+                학력 관리
+            </button>
+
+            <button class="menu" data-resource="certification">
+                자격증 관리
+            </button>
+
+            <button class="menu" data-resource="language">
+                어학 관리
+            </button>
+
+            <button class="menu" data-resource="award">
+                수상 관리
+            </button>
+
+            <p class="menu-title">경험 관리</p>
+
+            <button class="menu" data-resource="experience">
+                프로젝트 및 활동
+            </button>
+
+            <p class="menu-title">채용 지원 관리</p>
+
+            <button class="menu" data-resource="post">
+                채용 공고 관리
+            </button>
+
+            <button class="menu" data-resource="essay">
+                자기소개서 관리
+            </button>
+
+            <a class="api-link" href="/docs" target="_blank"
+               rel="noopener">
+                API 문서
+            </a>
+
+        </aside>
+
+        <main class="content">
+
+            <div class="page-header">
+                <div>
+                    <h2 id="page-title">학력 관리</h2>
+                    <p id="page-description"></p>
+                </div>
+
+                <button id="add-button" class="primary">
+                    + 신규 등록
+                </button>
+            </div>
+
+            <div id="post-selector" hidden>
+                <label for="post-select">채용 공고 선택</label>
+                <select id="post-select"></select>
+            </div>
+
+            <div id="message" role="status" hidden></div>
+
+            <div class="summary">
+                <span>전체 등록 건수</span>
+                <strong id="total-count">0</strong>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <dialog id="form-dialog">
+
+        <div class="dialog-header">
+            <h2 id="form-title">신규 등록</h2>
+
+            <button id="close-button" class="secondary"
+                    type="button">
+                닫기
+            </button>
+        </div>
+
+        <form id="data-form">
+
+            <div id="form-fields"></div>
+
+            <p id="form-error" role="alert"></p>
+
+            <div class="form-actions">
+                <button id="cancel-button"
+                        type="button" class="secondary">
+                    취소
+                </button>
+
+                <button type="submit" class="primary">
+                    저장
+                </button>
+            </div>
+
+        </form>
+    </dialog>
+
+</body>
+</html>
