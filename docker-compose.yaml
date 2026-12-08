@@ -10,7 +10,6 @@ services:
       WATCHFILES_FORCE_POLLING: "true"
       DB_HOST: db
       DB_PORT: "3306"
-      DB_SOCKET: ""
       DB_NAME: ${MYSQL_DATABASE:-recruitment}
       DB_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
       DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
